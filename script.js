@@ -1,6 +1,5 @@
 
-const LOGO_FB='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c76a"/><stop offset="1" stop-color="#d9962b"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="#15120d"/><rect x="3" y="3" width="94" height="94" rx="21" fill="none" stroke="url(#g)" stroke-width="3"/><path d="M30 28h40M30 50h30M30 72h40M30 28v44" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-const LOGO='logo.png';
+const LOGO='logo (1).png';
 const $=(s,r=document)=>r.querySelector(s);
 const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const CD=['Moradia','Alimentação','Transporte','Lazer','Saúde','Educação','Outros'],CR=['Salário','Extra','Investimentos','Outros'];
@@ -225,7 +224,7 @@ function home(){
  const cur=inMonth(mk(0)),prev=inMonth(mk(-1)),saldo=S.tx.reduce((a,t)=>a+(t.tipo==='r'?t.valor:-t.valor),0);
  const r=tot(cur,'r'),d=tot(cur,'d'),pr=tot(prev,'r'),pdd=tot(prev,'d'),c=byCat(cur.filter(t=>t.tipo==='d')),ins=insights()[0];
 
- return `<div class="row2"><div><h1>Olá! 👋</h1><p class="sub">Vamos ver como foi seu dia?</p></div><img onerror="this.onerror=null;this.src=LOGO_FB" class="lg" src="${LOGO}" alt=""></div>
+ return `<div class="row2"><div><h1>Olá! 👋</h1><p class="sub">Vamos ver como foi seu dia?</p></div><img class="lg" src="${LOGO}" alt="END.VIDAY"></div>
  <div class="card"><div class="row2"><div class="ic">👛</div><div><small>Saldo atual</small><div class="big">${S.hide?'R$ ••••••':brl(saldo)}</div>${badge(pct(r-d,pr-pdd),true)} <small>este mês vs. mês passado</small></div><button class="eye" data-a="hide" aria-label="Mostrar ou ocultar saldo">${S.hide?'🙈':'👁'}</button></div><div class="spark">${spark()}</div></div>
  <div class="g2"><div class="card"><small>Receitas</small><div class="mid ok">${S.hide?'••••':brl(r)}</div>${badge(pct(r,pr),true)}</div><div class="card"><small>Despesas</small><div class="mid bad">${S.hide?'••••':brl(d)}</div>${badge(pct(d,pdd),false)}</div></div>
  ${ins?`<div class="card ins" data-a="ins" role="button" tabindex="0"><small class="gold">🤖 Assistente</small><p>${esc(ins)}</p></div>`:''}
@@ -410,7 +409,12 @@ const I={
 
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
-$('nav').innerHTML=`<div class="brand"><img onerror="this.onerror=null;this.src=LOGO_FB" class="lg" src="${LOGO}" alt="">END.VIDAY</div>`+[['home','Início'],['trans','Transações'],['fab',''],['chart','Análises'],['menu','Mais'],['perfil','Perfil']].map(([k,l])=>k==='fab'?`<button class="fab" data-nav="fab" aria-label="Adicionar transação">${svg('fab')}<span>Adicionar</span></button>`:`<button data-nav="${k}">${svg(k)}${l}</button>`).join('');
+$('nav').innerHTML = `
+  <div class="brand">
+    <img class="brand-logo" src="${LOGO}" alt="Logo END.VIDAY">
+    <span>END.VIDAY</span>
+  </div>
+`+[['home','Início'],['trans','Transações'],['fab',''],['chart','Análises'],['menu','Mais'],['perfil','Perfil']].map(([k,l])=>k==='fab'?`<button class="fab" data-nav="fab" aria-label="Adicionar transação">${svg('fab')}<span>Adicionar</span></button>`:`<button data-nav="${k}">${svg(k)}${l}</button>`).join('');
 
 function go(v,s=null){
  view=v;sub=s;render();window.scrollTo(0,0);
@@ -435,7 +439,7 @@ function splash(){
  if(S.seen)return;
  const s=$('#splash');
  s.style.display='flex';
- s.innerHTML=`<img onerror="this.onerror=null;this.src=LOGO_FB" class="big-lg" src="${LOGO}" alt=""><h1 class="gold" style="font-size:2.6rem">END.VIDAY</h1><p><b>Seu dinheiro com mais clareza</b></p><p class="sub" style="max-width:320px">Registre seus gastos e rendas, e transforme tudo em análise simples.</p><button class="btn" id="go">Vamos começar →</button>`;
+ s.innerHTML=`<img class="logo-splash" src="${LOGO}" alt="END.VIDAY"><h1 class="gold" style="font-size:2.6rem">END.VIDAY</h1><p><b>Seu dinheiro com mais clareza</b></p><p class="sub" style="max-width:320px">Registre seus gastos e rendas, e transforme tudo em análise simples.</p><button class="btn" id="go">Vamos começar →</button>`;
  $('#go').onclick=()=>{
   S.seen=true;save();s.style.display='none';
  };
